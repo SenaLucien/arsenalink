@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARSENA BIO — Premium Bio Link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       LANDING PAGE (no username)
+  ══════════════════════════════════════ -->
+  <div id="landing-page" class="page hidden">
+    <div class="landing-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="landing-content fade-in">
+      <div class="brand-logo">
+        <span class="brand-icon">◆</span>
+        <span class="brand-text">ARSENA <span class="gold">BIO</span></span>
+      </div>
+      <h1 class="landing-title">Your Premium<br /><em>Digital Identity</em></h1>
+      <p class="landing-sub">Satu link. Semua konten. Tampil memukau.</p>
+      <div class="landing-form">
+        <div class="input-row">
+          <span class="input-prefix">arsena.web.id/</span>
+          <input id="username-input" type="text" placeholder="username" autocomplete="off" spellcheck="false" />
+        </div>
+        <button class="btn-primary" id="go-btn">
+          <span>Buka Halaman</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="landing-hint">Masukkan username untuk membuka atau membuat halaman bio Anda</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PROFILE PAGE
+  ══════════════════════════════════════ -->
+  <div id="profile-page" class="page hidden">
+    <!-- Background layer -->
+    <div id="bg-layer" class="bg-layer"></div>
+    <div id="bg-overlay" class="bg-overlay"></div>
+    <div class="bg-noise"></div>
+
+    <!-- Decorative orbs -->
+    <div class="orb orb-profile-1"></div>
+    <div class="orb orb-profile-2"></div>
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <a href="/" class="topbar-brand">◆ ARSENA BIO</a>
+      <div class="topbar-actions">
+        <button class="btn-icon" id="theme-toggle-btn" title="Ganti Tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="btn-icon" id="export-btn" title="Export Data">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </button>
+        <label class="btn-icon" id="import-label" title="Import Data">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          <input type="file" id="import-input" accept=".json" hidden />
+        </label>
+        <button class="btn-edit-mode" id="edit-mode-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <span id="edit-mode-label">Edit Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main profile card -->
+    <main class="profile-main">
+      <div class="profile-card fade-in">
+
+        <!-- Avatar -->
+        <div class="avatar-wrap" id="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <img id="avatar-img" src="" alt="avatar" class="avatar-img" />
+          <div class="avatar-fallback" id="avatar-fallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <!-- Edit overlay -->
+          <label class="avatar-edit-overlay hidden" id="avatar-edit-overlay">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <input type="file" id="avatar-input" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <!-- Name -->
+        <div class="profile-name-wrap">
+          <h1 class="profile-name" id="profile-name" contenteditable="false" data-placeholder="Nama Anda">Arsena User</h1>
+          <div class="verified-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Username tag -->
+        <div class="username-tag" id="username-display">@username</div>
+
+        <!-- Bio -->
+        <p class="profile-bio" id="profile-bio" contenteditable="false" data-placeholder="Tulis bio singkat Anda di sini...">✨ Selamat datang di halaman bio saya</p>
+
+        <!-- Social stats (dekoratif) -->
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-num" id="link-count">0</span>
+            <span class="stat-label">Links</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Reach</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">⭑</span>
+            <span class="stat-label">Premium</span>
+          </div>
+        </div>
+
+        <!-- Links list -->
+        <div class="links-container" id="links-container">
+          <!-- Links injected by JS -->
+        </div>
+
+        <!-- Add link button (edit mode only) -->
+        <button class="btn-add-link hidden" id="add-link-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah Link
+        </button>
+
+        <!-- Customization panel (edit mode only) -->
+        <div class="custom-panel hidden" id="custom-panel">
+          <div class="custom-panel-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            Kustomisasi
+          </div>
+          <div class="custom-row">
+            <label class="custom-label">Background</label>
+            <label class="btn-small" for="bg-upload-input">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9l4-4 4 4 4-4 4 4"/></svg>
+              Upload Gambar
+              <input type="file" id="bg-upload-input" accept="image/*" hidden />
+            </label>
+            <button class="btn-small btn-danger" id="remove-bg-btn">Hapus BG</button>
+          </div>
+          <div class="custom-row">
+            <label class="custom-label">Tema Warna</label>
+            <div class="theme-options">
+              <button class="theme-dot theme-red active" data-theme="red" title="Merah"></button>
+              <button class="theme-dot theme-gold" data-theme="gold" title="Emas"></button>
+              <button class="theme-dot theme-dark" data-theme="dark" title="Perak"></button>
+              <button class="theme-dot theme-blue" data-theme="blue" title="Biru"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="profile-footer">
+          <a href="/" class="footer-brand">◆ ARSENA BIO</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODALS
+  ══════════════════════════════════════ -->
+
+  <!-- Add/Edit Link Modal -->
+  <div class="modal-overlay hidden" id="link-modal">
+    <div class="modal fade-in">
+      <div class="modal-header">
+        <h3 id="modal-title">Tambah Link</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Judul Link</label>
+          <input type="text" id="link-title-input" placeholder="Contoh: Instagram Saya" />
+        </div>
+        <div class="form-group">
+          <label>URL</label>
+          <input type="url" id="link-url-input" placeholder="https://instagram.com/username" />
+        </div>
+        <div class="link-preview" id="link-preview">
+          <span class="link-preview-icon" id="preview-icon">🔗</span>
+          <span id="preview-title">Judul akan muncul di sini</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-cancel">Batal</button>
+        <button class="btn-primary" id="modal-save">Simpan Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
